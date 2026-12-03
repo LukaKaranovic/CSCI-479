@@ -1,0 +1,381 @@
+View first 5 rows of the DataFrame to ensure it loaded correctly.
+================================================================================
+   sample_id  latitude  longitude    datetime   pr   rmax  rmin  ...  sph_mean_30d  pr_sum_60d  rmin_mean_60d  rmax_mean_60d  tmmn_mean_60d  days_since_last_rain  Wildfire
+0          1    48.128    -97.277  2018-10-28  0.0  100.0  60.2  ...         0.004       128.6         50.652         95.478        275.698                   1.0         0
+1          2    36.950   -113.797  2016-08-15  0.0   21.6   6.0  ...         0.006        31.0          9.213         27.083        296.280                  10.0         0
+2          3    39.856   -120.332  2014-09-22  0.0  100.0  29.8  ...         0.004        37.1         17.412         59.452        281.043                  28.0         0
+3          4    34.075   -117.999  2018-08-08  0.0   65.0  21.2  ...         0.012         0.0         30.508         76.785        292.407                  60.0         1
+4          5    33.481   -110.869  2015-10-14  0.0   64.3  20.6  ...         0.008        78.8         25.482         63.663        292.630                   8.0         0
+
+[5 rows x 26 columns]
+
+=== Metadata Analysis ===
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 126799 entries, 0 to 126798
+Data columns (total 26 columns):
+ #   Column                Non-Null Count   Dtype  
+---  ------                --------------   -----  
+ 0   sample_id             126799 non-null  int64  
+ 1   latitude              126799 non-null  float64
+ 2   longitude             126799 non-null  float64
+ 3   datetime              126799 non-null  object 
+ 4   pr                    126456 non-null  float64
+ 5   rmax                  126456 non-null  float64
+ 6   rmin                  126456 non-null  float64
+ 7   sph                   126456 non-null  float64
+ 8   srad                  126456 non-null  float64
+ 9   tmmn                  126456 non-null  float64
+ 10  pr_sum_7d             126456 non-null  float64
+ 11  rmin_mean_7d          126456 non-null  float64
+ 12  rmax_mean_7d          126456 non-null  float64
+ 13  tmmn_mean_7d          126456 non-null  float64
+ 14  srad_mean_7d          126456 non-null  float64
+ 15  pr_sum_30d            126456 non-null  float64
+ 16  rmin_mean_30d         126456 non-null  float64
+ 17  rmax_mean_30d         126456 non-null  float64
+ 18  tmmn_mean_30d         126456 non-null  float64
+ 19  sph_mean_30d          126456 non-null  float64
+ 20  pr_sum_60d            126456 non-null  float64
+ 21  rmin_mean_60d         126456 non-null  float64
+ 22  rmax_mean_60d         126456 non-null  float64
+ 23  tmmn_mean_60d         126456 non-null  float64
+ 24  days_since_last_rain  126456 non-null  float64
+ 25  Wildfire              126799 non-null  int64  
+dtypes: float64(23), int64(2), object(1)
+memory usage: 25.2+ MB
+================================================================================
+
+=== Missing Attribute Analysis ===
+
+# of Missing Values per Column:
+sample_id                 | 0
+latitude                  | 0
+longitude                 | 0
+datetime                  | 0
+pr                        | 343
+rmax                      | 343
+rmin                      | 343
+sph                       | 343
+srad                      | 343
+tmmn                      | 343
+pr_sum_7d                 | 343
+rmin_mean_7d              | 343
+rmax_mean_7d              | 343
+tmmn_mean_7d              | 343
+srad_mean_7d              | 343
+pr_sum_30d                | 343
+rmin_mean_30d             | 343
+rmax_mean_30d             | 343
+tmmn_mean_30d             | 343
+sph_mean_30d              | 343
+pr_sum_60d                | 343
+rmin_mean_60d             | 343
+rmax_mean_60d             | 343
+tmmn_mean_60d             | 343
+days_since_last_rain      | 343
+Wildfire                  | 0
+----------------------------------------
+Missing Percentage per Column:
+sample_id                 | 0.00%
+latitude                  | 0.00%
+longitude                 | 0.00%
+datetime                  | 0.00%
+pr                        | 0.27%
+rmax                      | 0.27%
+rmin                      | 0.27%
+sph                       | 0.27%
+srad                      | 0.27%
+tmmn                      | 0.27%
+pr_sum_7d                 | 0.27%
+rmin_mean_7d              | 0.27%
+rmax_mean_7d              | 0.27%
+tmmn_mean_7d              | 0.27%
+srad_mean_7d              | 0.27%
+pr_sum_30d                | 0.27%
+rmin_mean_30d             | 0.27%
+rmax_mean_30d             | 0.27%
+tmmn_mean_30d             | 0.27%
+sph_mean_30d              | 0.27%
+pr_sum_60d                | 0.27%
+rmin_mean_60d             | 0.27%
+rmax_mean_60d             | 0.27%
+tmmn_mean_60d             | 0.27%
+days_since_last_rain      | 0.27%
+Wildfire                  | 0.00%
+
+=== Analyzing Categorical Attributes ===
+
+=== Attribute: datetime ===
+Number of unique dates: 4032
+Date Span: 2014-03-10 to 2025-04-13
+
+Total Observations per Year:
+Year                                | Frequency
+--------------------------------------------------
+2014                                | 15273
+2015                                | 16589
+2016                                | 15525
+2017                                | 14448
+2018                                | 13026
+2019                                | 11705
+2020                                | 10697
+2021                                | 9600
+2022                                | 8344
+2023                                | 6631
+2024                                | 4460
+2025                                | 501
+
+Top 10 Most Frequent Dates:
+Value                               | Frequency
+--------------------------------------------------
+2014-08-11                          | 77
+2014-08-22                          | 76
+2014-08-15                          | 75
+2015-08-08                          | 75
+2014-08-17                          | 75
+2014-06-05                          | 74
+2015-08-22                          | 74
+2014-08-28                          | 74
+2014-08-14                          | 73
+2015-08-10                          | 73
+================================================================================
+
+=== Analyzing Numeric Attributes ===
+
+=== Attribute: latitude ===
+Range: 23.739 (Min: 25.26, Max: 48.999)
+Average: 39.144
+Top 3 most frequent values:
+34.675          | 108
+34.704          | 108
+33.925          | 101
+================================================================================
+=== Attribute: longitude ===
+Range: 57.425 (Min: -124.437, Max: -67.012)
+Average: -106.435
+Top 3 most frequent values:
+-118.17         | 85
+-117.226        | 67
+-118.21         | 66
+================================================================================
+=== Attribute: pr ===
+Range: 284.300 (Min: 0.0, Max: 284.3)
+Average: 1.755
+Top 3 most frequent values:
+0.0             | 95826
+0.4             | 1122
+0.5             | 1012
+================================================================================
+=== Attribute: rmax ===
+Range: 92.100 (Min: 7.9, Max: 100.0)
+Average: 75.476
+Top 3 most frequent values:
+100.0           | 22182
+87.8            | 247
+79.1            | 239
+================================================================================
+=== Attribute: rmin ===
+Range: 99.000 (Min: 1.0, Max: 100.0)
+Average: 32.515
+Top 3 most frequent values:
+1.0             | 357
+20.4            | 344
+20.3            | 340
+================================================================================
+=== Attribute: sph ===
+Range: 0.023 (Min: 0.0, Max: 0.023)
+Average: 0.006
+Top 3 most frequent values:
+0.004           | 17769
+0.005           | 16927
+0.006           | 16229
+================================================================================
+=== Attribute: srad ===
+Range: 422.100 (Min: 0.0, Max: 422.1)
+Average: 218.933
+Top 3 most frequent values:
+301.2           | 73
+317.4           | 70
+320.9           | 69
+================================================================================
+=== Attribute: tmmn ===
+Range: 71.100 (Min: 236.0, Max: 307.1)
+Average: 280.909
+Top 3 most frequent values:
+281.5           | 701
+283.2           | 696
+283.8           | 682
+================================================================================
+=== Attribute: pr_sum_7d ===
+Range: 879.900 (Min: 0.0, Max: 879.9)
+Average: 11.924
+Top 3 most frequent values:
+0.0             | 45419
+0.4             | 1208
+0.5             | 1111
+================================================================================
+=== Attribute: rmin_mean_7d ===
+Range: 94.243 (Min: 1.0, Max: 95.243)
+Average: 32.664
+Top 3 most frequent values:
+22.771          | 65
+35.786          | 65
+24.143          | 62
+================================================================================
+=== Attribute: rmax_mean_7d ===
+Range: 89.743 (Min: 10.257, Max: 100.0)
+Average: 75.646
+Top 3 most frequent values:
+100.0           | 1197
+90.643          | 67
+87.971          | 67
+================================================================================
+=== Attribute: tmmn_mean_7d ===
+Range: 66.228 (Min: 239.486, Max: 305.714)
+Average: 280.839
+Top 3 most frequent values:
+281.9           | 129
+282.357         | 125
+282.557         | 121
+================================================================================
+=== Attribute: srad_mean_7d ===
+Range: 365.514 (Min: 31.529, Max: 397.043)
+Average: 219.278
+Top 3 most frequent values:
+292.086         | 20
+274.929         | 19
+217.057         | 19
+================================================================================
+=== Attribute: pr_sum_30d ===
+Range: 1102.100 (Min: 0.0, Max: 1102.1)
+Average: 51.762
+Top 3 most frequent values:
+0.0             | 13701
+0.5             | 459
+0.7             | 432
+================================================================================
+=== Attribute: rmin_mean_30d ===
+Range: 84.006 (Min: 4.007, Max: 88.013)
+Average: 32.934
+Top 3 most frequent values:
+41.987          | 25
+21.627          | 23
+35.03           | 22
+================================================================================
+=== Attribute: rmax_mean_30d ===
+Range: 87.643 (Min: 12.357, Max: 100.0)
+Average: 75.759
+Top 3 most frequent values:
+86.153          | 30
+86.557          | 28
+89.53           | 26
+================================================================================
+=== Attribute: tmmn_mean_30d ===
+Range: 58.860 (Min: 245.837, Max: 304.697)
+Average: 280.709
+Top 3 most frequent values:
+281.22          | 40
+284.347         | 39
+285.367         | 39
+================================================================================
+=== Attribute: sph_mean_30d ===
+Range: 0.021 (Min: 0.001, Max: 0.022)
+Average: 0.006
+Top 3 most frequent values:
+0.005           | 20739
+0.006           | 20269
+0.004           | 18989
+================================================================================
+=== Attribute: pr_sum_60d ===
+Range: 1993.300 (Min: 0.0, Max: 1993.3)
+Average: 103.573
+Top 3 most frequent values:
+0.0             | 5828
+0.6             | 256
+0.4             | 250
+================================================================================
+=== Attribute: rmin_mean_60d ===
+Range: 81.420 (Min: 5.788, Max: 87.208)
+Average: 33.370
+Top 3 most frequent values:
+40.943          | 16
+45.685          | 16
+42.46           | 16
+================================================================================
+=== Attribute: rmax_mean_60d ===
+Range: 83.592 (Min: 16.408, Max: 100.0)
+Average: 76.057
+Top 3 most frequent values:
+86.378          | 19
+84.877          | 19
+84.662          | 19
+================================================================================
+=== Attribute: tmmn_mean_60d ===
+Range: 55.473 (Min: 247.447, Max: 302.92)
+Average: 280.442
+Top 3 most frequent values:
+280.64          | 25
+284.88          | 24
+284.833         | 24
+================================================================================
+=== Attribute: days_since_last_rain ===
+Range: 60.000 (Min: 0.0, Max: 60.0)
+Average: 12.167
+Top 3 most frequent values:
+0.0             | 24175
+1.0             | 12599
+2.0             | 9696
+================================================================================
+=== Attribute: Wildfire ===
+Number of categories: 2
+Value                               | Frequency
+--------------------------------------------------
+0                                   | 93328
+1                                   | 33471
+================================================================================
+
+=== Temporal Distribution of Wildfires (Year & Month) ===
+
+=== Wildfires by Year ===
+Year                 | Wildfire Count
+----------------------------------------
+2014                 | 1581
+2015                 | 2445
+2016                 | 2610
+2017                 | 2859
+2018                 | 2799
+2019                 | 2867
+2020                 | 3211
+2021                 | 3521
+2022                 | 3726
+2023                 | 3701
+2024                 | 3789
+2025                 | 362
+
+Top 3 Years with Most Wildfires:
+2024                 | 3789
+2022                 | 3726
+2023                 | 3701
+================================================================================
+=== Wildfires by Month ===
+Month                | Wildfire Count
+----------------------------------------
+January              | 2198
+February             | 2070
+March                | 2508
+April                | 2712
+May                  | 2989
+June                 | 3195
+July                 | 3563
+August               | 3432
+September            | 3057
+October              | 2926
+November             | 2626
+December             | 2195
+
+Top 3 Months with Most Wildfires:
+July                 | 3563
+August               | 3432
+June                 | 3195
+================================================================================

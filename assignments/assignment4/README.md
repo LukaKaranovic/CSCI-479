@@ -54,6 +54,6 @@ pip install -r requirements.txt
 #### Python Script
 
 1. Navigate to the project root folder.
-2. Run the script by typing `python3 assignment3.py` in the terminal.
+2. Run the script by typing `python3 assignment4.py` in the terminal.
     * _If `python3` doesn't work, try replacing it with `py` or `python`_
 3. Analyze the outputted results in the terminal and in the `graphs/` subdirectory, located in the project root folder.
