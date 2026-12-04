@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import roc_auc_score, ConfusionMatrixDisplay, confusion_matrix
 
@@ -71,7 +72,6 @@ def print_model_metrics(name, probs, threshold=threshold):
 print_model_metrics("Model 1: Naive Bayes (K=5)", df["Model_1_Prob"], threshold)
 print_model_metrics("Model 2: Decision Tree", df["Model_2_Prob"], threshold)
 
-
 # ==========================================
 # CONFUSION MATRIX VISUALS
 # ==========================================
@@ -80,15 +80,74 @@ for name, probs, filename in [
     ("Model 1: Naive Bayes (K=5)", df["Model_1_Prob"], "naive_bayes_cm.png"),
     ("Model 2: Decision Tree", df["Model_2_Prob"], "decision_tree_cm.png"),
 ]:
-  y_pred = (probs >= threshold).astype(int)
-  cm = confusion_matrix(y_true, y_pred, labels=[1, 0])
+    y_pred = (probs >= threshold).astype(int)
+    cm = confusion_matrix(y_true, y_pred, labels=[1, 0])
 
-  disp = ConfusionMatrixDisplay(
-      confusion_matrix=cm, display_labels=["good", "bad"]
-  )
-  fig, ax = plt.subplots(figsize=(4.5, 4))
-  disp.plot(ax=ax, cmap="Blues", colorbar=False)
-  ax.set_title(f"{name}\n(Threshold = {threshold:.2f})")
-  plt.tight_layout()
-  plt.savefig(filename, dpi=150)
-  plt.close(fig)
+    disp = ConfusionMatrixDisplay(
+        confusion_matrix=cm, display_labels=["good", "bad"]
+    )
+    fig, ax = plt.subplots(figsize=(4.5, 4))
+    disp.plot(ax=ax, cmap="Blues", colorbar=False)
+    ax.set_title(f"{name}\n(Threshold = {threshold:.2f})")
+    plt.tight_layout()
+    plt.savefig(filename, dpi=150)
+    plt.close(fig)
+
+# ==========================================
+# CUSTOM PERFORMANCE METRIC -- THRESHOLD OPTIMIZATION
+# ==========================================
+
+# Minimize AvgCost(t) = (5*FP(t) + 1*FN(t)) / N
+# such that TPR(t) 0.50 and TNR(t)  0.50, where:
+    # t is the threshold value
+    # N is the number of applicants (data objects)
+    # FP(t) is the number of false positives at threshold t
+    # FN(t) is the number of false negatives at threshold t.
+
+def find_optimal_threshold(model_name, probs):
+    best_t = None
+    lowest_cost = float("inf")
+    best_precision = -1.0
+
+    # Test every threshold from 0.00 to 1.00 in steps of 0.01
+    for t in np.arange(0.00, 1.01, 0.01):
+        y_pred = (probs >= t).astype(int)
+
+        tp = int(((y_true == 1) & (y_pred == 1)).sum())
+        fn = int(((y_true == 1) & (y_pred == 0)).sum())
+        fp = int(((y_true == 0) & (y_pred == 1)).sum())
+        tn = int(((y_true == 0) & (y_pred == 0)).sum())
+
+        tpr = tp / (tp + fn) 
+        tnr = tn / (tn + fp)  
+        precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+        avg_cost = (5 * fp + 1 * fn) / len(y_true)
+
+        # Check our two constraints
+        if tpr >= 0.50 and tnr >= 0.50:
+            # Update if we find a strictly lower cost, or a tie with higher precision
+            if (avg_cost < lowest_cost) or (avg_cost == lowest_cost and precision > best_precision):
+                lowest_cost = avg_cost
+                best_precision = precision
+                best_t = round(float(t), 2)
+                best_rates = (tpr, tnr, precision)
+
+    print(f"{model_name} -> Optimal Threshold: {best_t:.2f}")
+    print(
+        f"Lowest Average Cost: {lowest_cost:.3f} (Total Cost:"
+        f" {int(round(lowest_cost * len(y_true)))})"
+    )
+
+    print(
+        f"TPR (Sensitivity/Recall): {best_rates[0]:.4f} | TNR (Specificity): {best_rates[1]:.4f} |"
+        f" Precision: {best_rates[2]:.4f}\n"
+    )
+
+    return best_t
+
+optimal_threshold_1 = find_optimal_threshold("Model 1: Naive Bayes (K=5)", df["Model_1_Prob"])
+optimal_threshold_2 = find_optimal_threshold("Model 2: Decision Tree", df["Model_2_Prob"])
+
+# Find model evaluation metrics with new optimal thresholds
+print_model_metrics("Model 1: Naive Bayes (K=5)", df["Model_1_Prob"], optimal_threshold_1)
+print_model_metrics("Model 2: Decision Tree", df["Model_2_Prob"], optimal_threshold_2)

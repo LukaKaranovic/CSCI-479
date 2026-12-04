@@ -11,7 +11,7 @@
 ## Submission Files Included
 
 * **`assignment5_report.pdf`** The report that compiles the results from the model evaluation for the naive bayes and decision tree models on the German Creditor dataset.
-* **`assignment5.py`** A Python program containing the model evaluation rate calculations, as well as confusion matrix visualizaitons.
+* **`assignment5.py`** A Python program containing the model evaluation rate calculations, confusion matrix visualizations, and threshold optimizations.
   * Note: the script will generate two images, `naive_bayes_cm.png` and `decision_tree_cm.png`, which are visuals of the confusion matrices for each model.
 * **`requirements.txt`**  A text file listing all specific Python libraries needed to run the Python program.
 
