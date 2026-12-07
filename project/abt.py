@@ -1,3 +1,12 @@
+"""
+Author: Luka Karanovic
+Course: CSCI 479
+Date: November 23, 2026
+
+This file carries out the process of building the Analytical Base Table (ABT) for my CSCI 479 final project. 
+The ABT is constructed from the raw wildfire dataset, accessible at: https://www.kaggle.com/datasets/firecastrl/us-wildfire-dataset
+"""
+
 import numpy as np
 import pandas as pd
 

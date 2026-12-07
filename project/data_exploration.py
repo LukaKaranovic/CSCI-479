@@ -1,9 +1,25 @@
+"""
+Author: Luka Karanovic
+Course: CSCI 479
+Date: November 28, 2026
+
+This file carries out the process of exploring the Analytical Base Table (ABT) for my CSCI 479 final project.
+The exploration performed was done in order to understand the data better and to identify any potential issues or patterns that may affect the modeling process. 
+
+The exploration includes:
+1. Metadata Analysis: Checking the structure of the dataset, including column names, data types, and the number of non-null values.
+2. Missing Attribute Analysis: Identifying any missing values in the dataset and calculating the percentage of missing values for each attribute.
+3. Categorical Attribute Analysis:
+   - For non-numeric attributes, we will find the total number of unique values, the date range, and the top 10 most frequent values.
+4. Numeric Attribute Analysis:
+   - For numeric attributes with less than or equal to 5 unique values, we will find the total number of unique values and their frequency.
+   - For numeric attributes with more than 5 unique values, we will find the range, min, max, average, and the three most frequent values.
+5. Temporal Distribution of Wildfires: Analyzing the distribution of wildfires over time
+"""
 import sys
 
 # Redirect stdout to file.
 sys.stdout = open('eda_results.txt', 'w')
-
-# Exploratory Data Analysis of US Wildfire Analytical Base Table (ABT)
 
 # First, we import the required Python libraries and load the dataset. We will be working with the `us_wildfire_abt.csv` file.
 
@@ -21,7 +37,7 @@ print(df.head())
 
  
 print("\n=== Metadata Analysis ===\n")
-# 
+
 # We will now check for basic information about our table:
 # - For each column: 
 #     - the name
@@ -63,7 +79,6 @@ print("\n=== Analyzing Categorical Attributes ===\n")
 # 1. The total number of unique values appearing under this attribute.
 # 2. The date range (earliest and latest observation) and annual distribution of all observations.
 # 3. The top 10 most frequent dates and how many times each one appears in the dataset.
-
 
 # Loop through all columns that are stored as objects (strings/dates)
 for col in df.select_dtypes(include=['object', 'category']).columns:
